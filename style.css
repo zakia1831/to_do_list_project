@@ -1,0 +1,314 @@
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+}
+.form-container, .container {
+    width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+button {
+    background-color: #2e86de;
+    color: white;
+    cursor: pointer;
+}
+button:hover { background-color: #1e5fad; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+.btn {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.btn:hover { background: #218838; }
+
+/* ----------------------------- */
+/* Enhancements and responsiveness */
+/* ----------------------------- */
+
+:root {
+  --bg: #f0f7ff; /* soft pastel blue */
+  --bg-2: #faf5ff; /* soft pastel lavender */
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --success: #22c55e;
+  --success-600: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --danger-600: #dc2626;
+  --border: #e5e7eb;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+
+/* Card containers */
+.container {
+  width: min(960px, 92%);
+  margin: 48px auto;
+  background: var(--card);
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  overflow-x: auto; /* enable horizontal scroll for wide tables on mobile */
+}
+
+.form-container {
+  width: min(420px, 92%);
+  margin: 80px auto;
+  background: var(--card);
+  padding: 28px 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.container h2,
+.form-container h2 {
+  margin: 0 0 12px 0;
+  font-size: 22px;
+}
+
+/* Text */
+.muted { color: var(--muted); }
+
+/* Forms */
+input, select, button {
+  transition: all 0.2s ease;
+}
+
+.form-container input,
+.form-container select,
+.form-container button {
+  width: 100%;
+}
+
+input, select, textarea {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+button {
+  background-color: var(--primary);
+  border: none;
+  font-weight: 600;
+}
+
+button:hover { background-color: var(--primary-600); }
+button:active { transform: translateY(0.5px); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Links */
+a { color: var(--primary-600); }
+a:hover { text-decoration: underline; }
+
+/* Utility button styles for anchors */
+.btn {
+  background: var(--success);
+  border: 1px solid transparent;
+  font-weight: 600;
+}
+.btn:hover { background: var(--success-600); }
+.btn-secondary { background: #475569; }
+.btn-secondary:hover { background: #334155; }
+.btn-warning { background: var(--warning); color: #111827; }
+.btn-warning:hover { filter: brightness(0.95); }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: var(--danger-600); }
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #fff;
+}
+
+thead th, th {
+  background: #f8fafc;
+  color: #111827;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody tr:hover { background: #f3f4f6; }
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 12px 10px;
+}
+
+/* Make action links inside table look like subtle buttons */
+.container table td a {
+  display: inline-block;
+  padding: 6px 10px;
+  margin: 2px 4px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #111827;
+  background: #e5e7eb;
+}
+.container table td a:hover { background: #d1d5db; }
+
+/* Spacing helpers */
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+.mt-5 { margin-top: 20px; }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .container { padding: 16px; }
+  table { font-size: 14px; }
+  th, td { padding: 10px 8px; }
+  .form-container { margin: 48px auto; padding: 22px 16px; }
+}
+
+/* -------------------------------------------------- */
+/* Colorful theme additions                           */
+/* -------------------------------------------------- */
+
+/* Card rainbow outline and subtle hover */
+.container, .form-container {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.container::before, .form-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px; /* border thickness */
+  background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399, #f59e0b, #f472b6);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.container:hover, .form-container:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+
+/* Heading accent underline */
+.container h2, .form-container h2 {
+  position: relative;
+}
+.container h2::after, .form-container h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 64px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60a5fa, #34d399);
+}
+
+/* Vibrant gradient buttons */
+button, .btn {
+  color: #fff;
+  background-image: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+button:hover, .btn:hover {
+  filter: brightness(0.98);
+}
+button:active, .btn:active { transform: translateY(1px); }
+
+/* Optional variants applied automatically by class if used later */
+.btn-secondary { background-image: linear-gradient(135deg, #475569, #0f172a); color: #fff; }
+.btn-warning { background-image: linear-gradient(135deg, #f59e0b, #ef4444); color: #111827; }
+.btn-danger { background-image: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+
+/* Input focus ring more colorful */
+input:focus, select:focus, textarea:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.25);
+}
+
+/* Make dashboard table more colorful */
+table thead th { background: linear-gradient(180deg, #eef2ff, #e0e7ff); }
+tbody tr:hover { background: #edf2ff; }
+
+/* Badge styling for Priority (3rd col) and Status (5th col) */
+/* Applies pill style regardless of content to add colorfulness */
+table td:nth-child(3),
+table td:nth-child(5) {
+  text-align: center;
+}
+table td:nth-child(3) {
+  /* priority pill */
+  background: #ecfeff;
+  color: #0e7490;
+  font-weight: 600;
+  border: 1px solid #a5f3fc;
+  border-radius: 999px;
+}
+table td:nth-child(5) {
+  /* status pill */
+  background: #f0fdf4;
+  color: #166534;
+  font-weight: 600;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+}
+
+/* Style action links as colorful chips */
+.container table td a {
+  background: linear-gradient(135deg, #93c5fd, #34d399);
+  color: #0b1020;
+}
+.container table td a:hover {
+  filter: brightness(0.97);
+}
+
+/* Colorful links globally */
+a { color: #7c3aed; }
+a:hover { color: #2563eb; }
+
+/* Reminder badges */
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-overdue { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.badge-today   { background: #fef9c3; color: #854d0e; border: 1px solid #fde68a; }
+.badge-soon    { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
